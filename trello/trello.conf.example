@@ -1,0 +1,6 @@
+# Copy to /home/root/trello/trello.conf and fill in. Then: chmod 600 trello.conf
+# Get a key and token at https://trello.com/power-ups/admin
+# TRELLO_LIST is the ID of the list new cards should land in (e.g. your Inbox).
+TRELLO_KEY=
+TRELLO_TOKEN=
+TRELLO_LIST=
