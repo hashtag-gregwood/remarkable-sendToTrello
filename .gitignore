@@ -1,0 +1,6 @@
+# Never commit credentials, logs, queued cards or a device hashtab
+trello.conf
+*.log
+spool/
+hashtab
+.DS_Store
