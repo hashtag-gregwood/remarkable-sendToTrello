@@ -111,7 +111,7 @@ echo "     A card should appear in Trello. If not, fix this before step 3."
 echo
 echo "  3. Launch with logging attached:"
 echo "       $XOVI/debug"
-echo "     Select handwriting in a notebook -> the checkbox button should appear."
+echo "     Select handwriting in a notebook -> the checklist button should appear."
 echo
 echo "  4. For everyday use, after each reboot:"
 echo "       $XOVI/start"

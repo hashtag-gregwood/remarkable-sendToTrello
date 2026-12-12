@@ -2,8 +2,9 @@
 
 **Lasso a handwritten to-do on your reMarkable, tap one button, keep writing. It lands in Trello on its own.**
 
-<!-- SCREENSHOT: add assets/button.png showing the checkbox button in the selection menu -->
-> 📷 *Screenshot coming soon: the checkbox button sitting in the selection menu, just left of "Convert to text".*
+<p align="center">
+  <img src="assets/send-to-trello.jpg" width="560" alt="Handwritten 'Send this to Trello' lassoed on a reMarkable, with the pen tapping the checklist button in the selection menu">
+</p>
 
 You're in a meeting, taking notes by hand. A to-do surfaces. Capturing it normally means
 leaving the page: convert, share, email, wait for an automation, tidy up. By the time
@@ -115,7 +116,8 @@ ssh root@10.11.99.1 -t '/home/root/xovi/debug'
 ```
 
 Leave that terminal open. On the tablet: open a notebook, write a to-do, lasso it with
-the selection tool. A **checkbox** icon appears in the menu, left of "Convert to text".
+the selection tool. A **checklist** icon (ticks beside lines) appears in the menu, left of
+"Convert to text".
 Tap it. The card should reach Trello within a few seconds.
 
 No button? The reason is in the terminal, on lines starting `[qmldiff]`. Ctrl+C to stop,
@@ -154,7 +156,7 @@ with the `[qmldiff]` lines from `xovi/debug`.
 ## How it works
 
 ```
- lasso handwriting ─► tap checkbox
+ lasso handwriting ─► tap checklist button
                           │
              reMarkable's own handwriting conversion
                           │  converted text
