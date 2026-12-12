@@ -1,7 +1,7 @@
 ; sendToTrello.qmd — inline handwritten to-do capture, reMarkable -> Trello
 ; Author: Greg Wood
 ; SPDX-License-Identifier: GPL-3.0-only
-; Target: reMarkable Paper Pure. Verified on OS 3.27.3.0 and 3.28.0.172; passes qmldiff check-compatibility on 3.29.1.0
+; Target: reMarkable Paper Pure. Verified on OS 3.27.3.0, 3.28.0.172 and 3.29.1.0
 ; Requires: qt-resource-rebuilder, qt-command-executor
 ;
 ; Adds a checkbox button to the handwriting selection context menu. Pressing it

@@ -16,8 +16,7 @@ If you're offline, it waits and sends later.
 
 | | |
 |---|---|
-| **Verified on** | reMarkable Paper Pure, OS **3.27.3.0** and **3.28.0.172** |
-| **Should work on** | **3.29.1.0**: passes qmldiff's compatibility check against a 3.29 hashtab; device reports welcome |
+| **Verified on** | reMarkable Paper Pure, OS **3.27.3.0**, **3.28.0.172** and **3.29.1.0** |
 | **Probably works on** | other aarch64 devices on those versions (untested) |
 | **Licence** | GPL-3.0-only |
 
