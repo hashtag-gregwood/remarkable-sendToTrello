@@ -1,17 +1,19 @@
 # remarkable-sendToTrello
 
-**Lasso a handwritten to-do on your reMarkable, tap one button, keep writing. It lands in Trello on its own.**
+**A light, fast, one-tap Trello card creator: lasso a handwritten to-do on your reMarkable, tap one button, and your to-do is off to Trello——while you carry on with your notes, your meeting, your sketching, your day, whatever.**
 
 <p align="center">
   <img src="assets/send-to-trello.jpg" width="560" alt="Handwritten 'Send this to Trello' lassoed on a reMarkable, with the pen tapping the checklist button in the selection menu">
 </p>
 
-You're in a meeting, taking notes by hand. A to-do surfaces. Capturing it normally means
-leaving the page: convert, share, email, wait for an automation, tidy up. By the time
-you're back, you've lost the thread.
+You're in a meeting, taking notes on your Remarkable, because it helps you stay in flow.
+Then you remember you need to pick up milk on the way home. Capturing it normally means
+crashing your flow: lasso, convert, share, email, wait for an automation, tidy up.
 
-This adds one button to the handwriting selection menu. Select the line, tap, carry on.
-The handwriting is converted to text and posted as a card to the Trello list you choose.
+By the time you're back in the room, you might as well have gone and gotten the milk.
+
+Instead, this adds one button to the handwriting selection menu. Select, tap, carry on.
+Your handwriting is converted to text and posted as a card to the Trello list you choose.
 If you're offline, it waits and sends later.
 
 | | |
@@ -40,14 +42,15 @@ If you're offline, it waits and sends later.
 ## Requirements
 
 - A reMarkable with **Developer Mode** on and **SSH** working.
-  Enabling Developer Mode **factory-resets the tablet**. Back up first.
+  Enabling Developer Mode **factory-resets the tablet**.
+  **BACK UP FIRST**.
 - **[xovi](https://github.com/asivery/xovi)** installed, with both of these in
   `/home/root/xovi/extensions.d/`:
   - `qt-resource-rebuilder.so`
   - `qt-command-executor.so` (ships in `inactive-extensions/`; move it across)
 - **reMarkable Connect** (or [rmfakecloud](https://github.com/ddvk/rmfakecloud)).
-  Handwriting conversion is a cloud round-trip. Without it the button fires and
-  produces nothing.
+  Handwriting conversion is a cloud round-trip, so without it the button fires but
+  nothing is produced.
 - A Trello **API key**, **token**, and the **ID of the list** cards should land in.
   Get the key and token at <https://trello.com/power-ups/admin>.
 
@@ -66,13 +69,13 @@ ssh root@10.11.99.1 -t 'bash /home/root/sendToTrello-pkg/install.sh'
 
 (`10.11.99.1` is the USB address. Use the tablet's Wi-Fi IP if you're not on USB.)
 
-The installer checks your OS version and extensions, then writes to exactly two places:
+The installer checks your OS version and extensions, then writes to just two places:
 `/home/root/trello/` and `/home/root/xovi/exthome/qt-resource-rebuilder/`. Nothing in
 `/usr`, no systemd units, no firmware.
 
 ### 1. Build a hashtab for your OS version
 
-The patch ships hashed, as is the convention for xovi patches. qt-resource-rebuilder
+The patch is hashed, as is the convention for xovi patches. qt-resource-rebuilder
 needs a hashtab generated on **your** device to resolve it.
 
 ```bash
@@ -99,8 +102,8 @@ TRELLO_LIST=...
 
 ### 3. Test the pipeline, with the tablet UI out of the picture
 
-Don't skip this. It tells you whether credentials and network work before the button
-is involved, so if something fails later you know which half to look at.
+Don't skip this: it tells you whether your credentials and network work before
+the button is involved, so if something fails later you know which half to look at.
 
 ```bash
 ssh root@10.11.99.1 '/home/root/trello/enqueue.sh "test card"; sleep 8; cat /home/root/trello/flush.log'
@@ -116,8 +119,8 @@ ssh root@10.11.99.1 -t '/home/root/xovi/debug'
 
 Leave that terminal open. On the tablet: open a notebook, write a to-do, lasso it with
 the selection tool. A **checklist** icon (ticks beside lines) appears in the menu, left of
-"Convert to text".
-Tap it. The card should reach Trello within a few seconds.
+"Convert to text" (see the photo at the top of this repo)
+Tap the checklist icon. The card should reach Trello within a few seconds.
 
 No button? The reason is in the terminal, on lines starting `[qmldiff]`. Ctrl+C to stop,
 then reboot.
